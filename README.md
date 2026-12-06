@@ -3,6 +3,10 @@
 This repository provides the code and prompts used in our study evaluating a rubric-guided, multi-agent LLM system for MI and CBT training. 
 It includes simulation workflows, evaluator rubrics, patient profiles, and sample results corresponding to the analyses reported in the manuscript.
 
+## Research scope
+
+This is a simulation-based research and training prototype. Synthetic learner distinctions and preliminary evaluator agreement do not demonstrate learning gains in human trainees, clinical effectiveness, or readiness for independent assessment. Human educators should review generated feedback. Use fictional inputs; do not upload identifiable patient information or confidential session recordings to the app or its external model and voice services.
+
 # User Diagram
 ![User_Dagram_Final.jpg](assets/User_Dagram_Final.jpg)
 
@@ -69,30 +73,40 @@ The Student Agent mimics a human learner conducting an interview with the Patien
 
 ## Create virtual environment
 
+```bash
 python -m venv myenv
-myenv\Scripts\activate
+source myenv/bin/activate  # macOS/Linux
+```
+
+On Windows: `myenv\Scripts\activate`.
 
 ## Install packages
 
-pip install streamlit langgraph langchain langchain-core langchain-openai pydantic openai elevenlabs markdown2 colorlog
+```bash
+python -m pip install streamlit langgraph langchain langchain-core langchain-openai pydantic openai elevenlabs markdown2 colorlog
+```
 
 ## Create .env file
 
 create a file named .env and add your api keys to the file in the following format:
 
-OPENROUTER_API_KEY=sk...
-
-OPENAI_API_KEY=sk...
-
-ELEVENLABS_API_KEY=sk...
+```dotenv
+OPENROUTER_API_KEY=your-key
+OPENAI_API_KEY=your-key
+ELEVENLABS_API_KEY=your-key
+```
 
 ## Run app using the following command:
 
+```bash
 streamlit run streamlit_app.py
+```
 
 # How to Cite This Work
 
-Kamaleddin et al., A Multi Agent Large Language Model Framework to Simulate and Assess Counselling Skills: A Proof of Concept in Motivational Interviewing and Cognitive Behavioural Therapy, 2025
+Kamaleddin et al. (2026). *Multiagent Large Language Model Framework for Psychotherapy Fidelity Assessment in Motivational Interviewing and Cognitive Behavioral Therapy Training: Cross-Sectional, Simulation-Based Evaluation Study*. **JMIR Medical Education**, 12, e92964. [Published article and citation](https://doi.org/10.2196/92964).
+
+For code reuse, also record this repository's URL and the exact Git commit. [Research website](https://kamaleddinlab.github.io/) · [Mohammad Amin Kamaleddin's ORCID](https://orcid.org/0000-0002-1856-503X).
 
 # License
 
